@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #111111;
+    --panel: #181818;
+    --panel-2: #202020;
+    --line: #2a2a2a;
+    --line-strong: #3b3b3b;
+    --text: #f5f5f5;
+    --muted: #9f9f9f;
+    --lime: #cfff33;
+    --lime-soft: rgba(207, 255, 51, 0.12);
+    --white-panel: #fafafa;
+    --white-muted: #71717a;
+    --white-line: #e7e7e7;
+  }
+
+  * {
+    font-family: 'Urbanist', 'Inter', system-ui, -apple-system, sans-serif;
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply antialiased;
+    background:
+      radial-gradient(circle at top right, rgba(207, 255, 51, 0.08), transparent 22%),
+      radial-gradient(circle at left center, rgba(125, 57, 235, 0.08), transparent 18%),
+      var(--bg);
+    color: var(--text);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #3a3a3a;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  input[type='range']::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    background: var(--lime);
+    box-shadow: 0 0 0 4px rgba(207, 255, 51, 0.2);
+    border: 0;
+  }
+
+  input[type='range']::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    background: var(--lime);
+    box-shadow: 0 0 0 4px rgba(207, 255, 51, 0.2);
+    border: 0;
+  }
+}
+
+@layer utilities {
+  .app-card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    border: 1px solid var(--line);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+  }
+
+  .app-card-soft {
+    background: var(--panel);
+    border: 1px solid var(--line);
+  }
+
+  .panel-light {
+    background: var(--white-panel);
+    border: 1px solid var(--white-line);
+    color: #121212;
+  }
+
+  .lime-glow {
+    box-shadow: 0 0 0 1px rgba(207, 255, 51, 0.25), 0 18px 50px rgba(207, 255, 51, 0.18);
+  }
+}
